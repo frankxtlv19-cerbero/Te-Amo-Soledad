@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti, Soledad ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family: "Poppins", Arial;
+  background: linear-gradient(135deg,#ff4b5c,#ff99aa,#ffd1d9);
+  background-size: 400% 400%;
+  animation: fondo 8s infinite alternate;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+@keyframes fondo{
+  0%{background-position:0% 50%;}
+  100%{background-position:100% 50%;}
+}
+
+.card{
+  background: rgba(255,255,255,0.15);
+  padding:25px 35px;
+  border-radius:25px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 0 25px rgba(255,255,255,.4);
+}
+
+h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  cursor:pointer;
+  background:white;
+  color:#ff3d5c;
+}
+
+/* corazones flotando */
+.corazon{
+  position:absolute;
+  font-size:30px;
+  animation: volar 4s linear forwards;
+}
+
+@keyframes volar{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-400px) scale(0.5);opacity:0;}
+}
+
+/* Mensajes emergentes */
+.texto{
+  position:absolute;
+  font-size:18px;
+  animation: subir 2.5s forwards;
+}
+
+@keyframes subir{
+  0%{opacity:1;transform:translateY(0);}
+  100%{opacity:0;transform:translateY(-100px);}
+}
+</style>
+</head>
+
+<body onclick="tocar(event)">
+
+<audio id="musica" src="https://files.catbox.moe/9f4x5m.mp3"></audio>
+<!-- Si no suena, cambia el link del MP3 a otro de Iris -->
+
+<div class="card">
+  <h1>❤️ Para ti, Soledad ❤️</h1>
+  <p>Te amo muchísimo muchísimo muchísimo, mi amor</p>
+  <p>Toca la pantalla… cada toque es una palabra del corazón ✨</p>
+  <button onclick="iniciarMusica(event)">Reproducir Música 🎶</button>
+</div>
+
+<script>
+const frases = [
+ "Eres mi todo, Soledad ❤️",
+ "Te amo más de lo que puedo explicar 💕",
+ "Gracias por existir ✨",
+ "Siempre contigo 💖",
+ "Mi corazón es tuyo ❤️",
+ "Eres lo más hermoso que tengo 💘",
+ "Nunca te soltaré 💞",
+ "Eres mi felicidad 🌹"
+];
+
+let musica = document.getElementById("musica");
+
+function iniciarMusica(e){
+  e.stopPropagation();
+  musica.play();
+}
+
+function tocar(e){
+  musica.play().catch(()=>{});
+
+  let x = e.clientX;
+  let y = e.clientY;
+
+  let frase = document.createElement("div");
+  frase.classList.add("texto");
+  frase.style.left = x+"px";
+  frase.style.top = y+"px";
+  frase.innerHTML = frases[Math.floor(Math.random()*frases.length)];
+  document.body.appendChild(frase);
+
+  setTimeout(()=>{frase.remove();},2500);
+
+  // corazones
+  for(let i=0;i<5;i++){
+    let h=document.createElement("div");
+    h.classList.add("corazon");
+    h.innerHTML="❤️";
+    h.style.left=(x + (Math.random()*80-40))+"px";
+    h.style.top=y+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>{h.remove();},4000);
+  }
+}
+</script>
+
+</body>
+</html>
